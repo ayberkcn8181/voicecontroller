@@ -78,3 +78,58 @@ install(TARGETS voicecontroller RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES resources/voicecontroller.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES resources/icons/voicecontroller.svg
         DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+
+# ---- Packaging (CPack: DEB and RPM) -------------------------------------------
+# Release packages are built per distribution in clean containers, see
+# packaging/build-packages.sh. Library dependencies are detected automatically
+# (dpkg-shlibdeps / rpm autoreq); runtime plugins are passed in explicitly.
+set(VOICECONTROLLER_PACKAGE_DIST "" CACHE STRING
+    "Distribution tag appended to the package release, e.g. debian12 or fc44")
+set(VOICECONTROLLER_PACKAGE_DEPENDS "" CACHE STRING
+    "Extra runtime dependencies that cannot be detected automatically (comma separated)")
+
+set(CPACK_PACKAGE_NAME voicecontroller)
+set(CPACK_PACKAGE_VENDOR "ayberkcn8181")
+set(CPACK_PACKAGE_CONTACT "ayberkcn8181 <147531267+ayberkcn8181@users.noreply.github.com>")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Per-application audio mixer and router for PipeWire and PulseAudio")
+set(CPACK_PACKAGE_DESCRIPTION
+    "VoiceController controls the volume of every application separately, routes any input or output \
+to any other, and merges or clones audio devices. It is an alternative to Voicemeeter for Linux with \
+mixer strip, list and blueprint (node graph) layouts.")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/ayberkcn8181/voicecontroller")
+set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE")
+set(CPACK_PACKAGING_INSTALL_PREFIX /usr)
+set(CPACK_STRIP_FILES ON)
+
+if(VOICECONTROLLER_PACKAGE_DIST)
+    set(_vc_release "1~${VOICECONTROLLER_PACKAGE_DIST}")
+    set(_vc_rpm_release "1.${VOICECONTROLLER_PACKAGE_DIST}")
+else()
+    set(_vc_release "1")
+    set(_vc_rpm_release "1")
+endif()
+
+# Debian / Ubuntu
+set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+set(CPACK_DEBIAN_PACKAGE_RELEASE "${_vc_release}")
+set(CPACK_DEBIAN_PACKAGE_SECTION sound)
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "${VOICECONTROLLER_PACKAGE_DEPENDS}")
+set(CPACK_DEBIAN_PACKAGE_RECOMMENDS "pipewire-pulse | pulseaudio")
+
+# Fedora / openSUSE
+set(CPACK_RPM_FILE_NAME RPM-DEFAULT)
+set(CPACK_RPM_PACKAGE_RELEASE "${_vc_rpm_release}")
+set(CPACK_RPM_PACKAGE_LICENSE "GPL-3.0-or-later")
+set(CPACK_RPM_PACKAGE_GROUP "Applications/Multimedia")
+set(CPACK_RPM_PACKAGE_URL "${CPACK_PACKAGE_HOMEPAGE_URL}")
+set(CPACK_RPM_PACKAGE_REQUIRES "${VOICECONTROLLER_PACKAGE_DEPENDS}")
+# These directories belong to the distribution's filesystem packages.
+set(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION
+    /usr/share/applications
+    /usr/share/icons
+    /usr/share/icons/hicolor
+    /usr/share/icons/hicolor/scalable
+    /usr/share/icons/hicolor/scalable/apps)
+
+include(CPack)
