@@ -1,0 +1,39 @@
+/* Shared structure for every theme. Colours live in the theme files. */
+
+QLabel#StripTitle,
+QLabel#RowTitle {
+    font-weight: bold;
+}
+
+QLabel#SectionTitle {
+    font-weight: bold;
+}
+
+QPushButton#BusButton {
+    padding: 0px 2px;
+    min-width: 28px;
+    font-weight: bold;
+}
+
+QPushButton#DefaultButton {
+    padding: 2px 4px;
+}
+
+QLabel#ValueLabel {
+    font-weight: bold;
+}
+
+QLabel#OverlayLabel {
+    font-size: 13pt;
+}
+
+QLabel#EmptyLabel {
+    font-style: italic;
+    padding: 20px;
+}
+
+QScrollArea,
+QWidget#StripContent,
+QWidget#ListPage {
+    background: transparent;
+}

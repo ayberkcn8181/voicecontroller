@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=VoiceController
+GenericName=Audio Mixer
+GenericName[tr]=Ses Mikseri
+Comment=Per-application volume control, routing, merging and cloning of audio devices
+Comment[tr]=Uygulama bazlı ses kontrolü, yönlendirme, birleştirme ve klonlama
+Exec=voicecontroller
+Icon=voicecontroller
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;Qt;
+Keywords=volume;mixer;pipewire;pulseaudio;voicemeeter;routing;

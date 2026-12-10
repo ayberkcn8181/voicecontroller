@@ -1,0 +1,6 @@
+build/
+build-*/
+*.user
+compile_commands.json
+.cache/
+proje005.txt

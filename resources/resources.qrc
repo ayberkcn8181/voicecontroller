@@ -1,0 +1,20 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/">
+        <file>icons/voicecontroller.svg</file>
+        <file>icons/arrow-down.svg</file>
+        <file>icons/arrow-up.svg</file>
+        <file>icons/arrow-left.svg</file>
+        <file>icons/arrow-right.svg</file>
+        <file>icons/arrow-down-muted.svg</file>
+        <file>icons/check.svg</file>
+        <file>icons/check-green.svg</file>
+        <file>icons/check-white.svg</file>
+        <file>themes/common.qss</file>
+        <file>themes/modern-dark.qss</file>
+        <file>themes/modern-light.qss</file>
+        <file>themes/win95.qss</file>
+        <file>themes/winxp.qss</file>
+        <file>themes/win7.qss</file>
+    </qresource>
+</RCC>
