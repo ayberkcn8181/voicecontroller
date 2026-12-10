@@ -21,27 +21,132 @@ C++20 ve Qt 6 Widgets ile yazılmıştır; **PipeWire** (yerel API) ve **PulseAu
 - **Beş tema**: Modern (koyu), Modern (açık) — mor palet —, Windows 95, Windows XP, Windows 7. Temalı başlık çubuğu ayarlardan kapatılabilir.
 - **Türkçe ve İngilizce** arayüz (varsayılan: sistem dili).
 
-## Derleme
+## Kurulum
+
+Hazır paketler [Releases](https://github.com/ayberkcn8181/voicecontroller/releases/latest) sayfasındadır
+(x86_64). Dağıtımınıza uyan dosyayı indirin ve indirdiğiniz klasörde kurun:
+
+| Dağıtım | Dosya | Kurulum |
+|---|---|---|
+| Debian 12 (bookworm) | `voicecontroller_0.1.0-1~debian12_amd64.deb` | `sudo apt install ./voicecontroller_0.1.0-1~debian12_amd64.deb` |
+| Debian 13 (trixie) | `voicecontroller_0.1.0-1~debian13_amd64.deb` | `sudo apt install ./voicecontroller_0.1.0-1~debian13_amd64.deb` |
+| Ubuntu 24.04 LTS ve türevleri (Linux Mint 22, Pop!_OS 24.04, Zorin OS 18…) | `voicecontroller_0.1.0-1~ubuntu24.04_amd64.deb` | `sudo apt install ./voicecontroller_0.1.0-1~ubuntu24.04_amd64.deb` |
+| Ubuntu 26.04 LTS | `voicecontroller_0.1.0-1~ubuntu26.04_amd64.deb` | `sudo apt install ./voicecontroller_0.1.0-1~ubuntu26.04_amd64.deb` |
+| Fedora 43 | `voicecontroller-0.1.0-1.fc43.x86_64.rpm` | `sudo dnf install ./voicecontroller-0.1.0-1.fc43.x86_64.rpm` |
+| Fedora 44, Nobara | `voicecontroller-0.1.0-1.fc44.x86_64.rpm` | `sudo dnf install ./voicecontroller-0.1.0-1.fc44.x86_64.rpm` |
+| openSUSE Tumbleweed | `voicecontroller-0.1.0-1.suse.tw.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./voicecontroller-0.1.0-1.suse.tw.x86_64.rpm` |
+| Arch Linux, EndeavourOS, CachyOS | `voicecontroller-0.1.0-1-x86_64.pkg.tar.zst` | `sudo pacman -U ./voicecontroller-0.1.0-1-x86_64.pkg.tar.zst` |
+
+Paket yöneticisi eksik bağımlılıkları (Qt 6, libpulse, libpipewire) kendisi kurar. Program menüde
+**VoiceController** olarak görünür ya da terminalden `voicecontroller` ile açılır. Bir PipeWire veya PulseAudio
+ses sunucusunun çalışıyor olması yeterlidir (güncel dağıtımların hepsinde varsayılan olarak çalışır).
+
+Arch tabanlı dağıtımlarda paketi `PKGBUILD` ile kendiniz de derleyebilirsiniz. Manjaro gibi paketleri Arch'ın
+gerisinden gelen dağıtımlarda bu yol daha güvenlidir:
+
+```bash
+git clone https://github.com/ayberkcn8181/voicecontroller.git
+cd voicecontroller/packaging/arch
+makepkg -si
+```
+
+Kaldırmak için: `sudo apt remove voicecontroller`, `sudo dnf remove voicecontroller`,
+`sudo zypper remove voicecontroller` veya `sudo pacman -R voicecontroller`.
+
+## Kaynaktan derleme
+
+Listede paketi olmayan dağıtımlar (Gentoo, Void, Alpine, Slackware, eski veya farklı sürümler…) ve geliştirme
+için programı kaynaktan derleyin.
+
+**Gereksinimler**
+
+- CMake 3.21 veya üstü, Ninja (ya da make), C++20 destekli derleyici (GCC 10+ / Clang 13+), pkg-config
+- Qt 6.4 veya üstü: Widgets, LinguistTools (`lrelease`) ve çalışma zamanında SVG eklentisi
+- libpulse (zorunlu)
+- libpipewire-0.3 (isteğe bağlı, yerel PipeWire arka ucu için). Bulunamazsa derleme bir uyarı verip yalnızca
+  PulseAudio arka ucuyla devam eder; bu sürüm de PipeWire sistemlerinde `pipewire-pulse` üzerinden tam çalışır.
+
+### 1. Bağımlılıkları kurun
+
+Debian / Ubuntu / Linux Mint:
+
+```bash
+sudo apt install build-essential cmake ninja-build pkg-config git qt6-base-dev qt6-tools-dev \
+    qt6-tools-dev-tools qt6-l10n-tools libgl-dev libpulse-dev libpipewire-0.3-dev
+# SVG eklentisi (simgeler ve tema okları için), sürümünüze uyan satırı çalıştırın:
+sudo apt install qt6-svg-plugins   # Debian 13, Ubuntu 25.04 ve sonrası
+sudo apt install libqt6svg6        # Debian 12, Ubuntu 24.04
+```
 
 Fedora / Nobara:
 
 ```bash
-sudo dnf install cmake ninja-build gcc-c++ qt6-qtbase-devel qt6-qttools-devel qt6-qtsvg \
-                 pulseaudio-libs-devel pipewire-devel
-git clone https://github.com/ayberkcn8181/voicecontroller.git
-cd voicecontroller
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-./build/voicecontroller
+sudo dnf install cmake ninja-build gcc-c++ git qt6-qtbase-devel qt6-qttools-devel qt6-linguist \
+    qt6-qtsvg pulseaudio-libs-devel pipewire-devel
 ```
 
-Debian / Ubuntu: `qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libqt6svg6 libpulse-dev libpipewire-0.3-dev`.
+openSUSE (Tumbleweed / Leap 16):
 
-`pipewire-devel` bulunamazsa derleme bir uyarı verir ve yalnızca PulseAudio arka ucuyla devam eder. Bu sürüm de
-PipeWire sistemlerinde `pipewire-pulse` üzerinden tam olarak çalışır; yerel arka uç için paketi kurup yeniden
-`cmake` çalıştırmanız yeterli.
+```bash
+sudo zypper install cmake ninja gcc-c++ git qt6-base-devel qt6-linguist-devel qt6-tools-linguist \
+    libQt6Svg6 libpulse-devel pipewire-devel
+```
 
-Kurulum (isteğe bağlı): `sudo cmake --install build` — program, `.desktop` dosyası ve simge kurulur.
+Arch Linux / Manjaro:
+
+```bash
+sudo pacman -S --needed base-devel cmake ninja git qt6-base qt6-tools qt6-svg libpulse pipewire
+```
+
+Void Linux:
+
+```bash
+sudo xbps-install -S base-devel cmake ninja pkg-config git qt6-base-devel qt6-tools-devel qt6-svg \
+    pulseaudio-devel pipewire-devel
+```
+
+Alpine Linux / postmarketOS:
+
+```bash
+sudo apk add build-base cmake samurai pkgconf git qt6-qtbase-dev qt6-qttools-dev qt6-qtsvg \
+    pulseaudio-dev pipewire-dev
+```
+
+Gentoo (`dev-qt/qttools` için `linguist` USE bayrağı gerekir):
+
+```bash
+echo "dev-qt/qttools linguist" | sudo tee /etc/portage/package.use/voicecontroller
+sudo emerge --ask --noreplace dev-build/cmake dev-build/ninja dev-vcs/git dev-qt/qtbase:6 \
+    dev-qt/qttools:6 dev-qt/qtsvg:6 media-libs/libpulse media-video/pipewire
+```
+
+Diğer dağıtımlarda yukarıdaki gereksinimlerin geliştirme (`-dev` / `-devel`) paketlerini kurun.
+
+### 2. Derleyin ve kurun
+
+```bash
+git clone https://github.com/ayberkcn8181/voicecontroller.git
+cd voicecontroller
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local
+cmake --build build
+./build/voicecontroller          # kurmadan denemek için
+sudo cmake --install build       # program, menü girdisi ve simgeyi /usr/local altına kurar
+```
+
+Güncellemek için: `git pull && cmake --build build && sudo cmake --install build`
+Kaldırmak için: `sudo xargs rm -v < build/install_manifest.txt`
+
+### Paketleri yeniden üretmek
+
+Release'teki paketler `packaging/build-packages.sh` ile her dağıtımın kendi temiz konteynerinde (podman veya
+docker) derlenir ve ardından boş bir konteynere kurularak denenir:
+
+```bash
+packaging/build-packages.sh                 # tüm hedefler
+packaging/build-packages.sh fedora-44 arch  # yalnızca seçilenler
+```
+
+Paketler `dist/` klasörüne yazılır.
 
 ## Kullanım
 
