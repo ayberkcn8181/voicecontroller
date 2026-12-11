@@ -73,8 +73,10 @@ for target in "${targets[@]}"; do
         fi
         tail -n 3 "$work/$target-test.log" | sed 's/^/    /'
     fi
-    cp "$pkg" "$root/dist/"
-    echo "    -> dist/$(basename "$pkg")"
+    # GitHub turns "~" in release asset names into ".", so do the same up front.
+    name="$(basename "$pkg")"
+    cp "$pkg" "$root/dist/${name//\~/.}"
+    echo "    -> dist/${name//\~/.}"
 done
 
 if [[ ${#failed[@]} -gt 0 ]]; then

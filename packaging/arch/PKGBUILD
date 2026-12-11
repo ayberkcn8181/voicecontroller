@@ -11,7 +11,7 @@ makedepends=('cmake' 'ninja' 'qt6-tools')
 optdepends=('pipewire-pulse: PulseAudio compatibility on PipeWire systems'
             'qt6-wayland: native Wayland support')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('8313f88acabb719f47fca3485e63041f8539242db7cbf4634f4d3d3a6d73e919')
 
 build() {
     cmake -S "$pkgname-$pkgver" -B build -G Ninja \

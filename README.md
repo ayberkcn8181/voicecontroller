@@ -28,10 +28,10 @@ Hazır paketler [Releases](https://github.com/ayberkcn8181/voicecontroller/relea
 
 | Dağıtım | Dosya | Kurulum |
 |---|---|---|
-| Debian 12 (bookworm) | `voicecontroller_0.1.0-1~debian12_amd64.deb` | `sudo apt install ./voicecontroller_0.1.0-1~debian12_amd64.deb` |
-| Debian 13 (trixie) | `voicecontroller_0.1.0-1~debian13_amd64.deb` | `sudo apt install ./voicecontroller_0.1.0-1~debian13_amd64.deb` |
-| Ubuntu 24.04 LTS ve türevleri (Linux Mint 22, Pop!_OS 24.04, Zorin OS 18…) | `voicecontroller_0.1.0-1~ubuntu24.04_amd64.deb` | `sudo apt install ./voicecontroller_0.1.0-1~ubuntu24.04_amd64.deb` |
-| Ubuntu 26.04 LTS | `voicecontroller_0.1.0-1~ubuntu26.04_amd64.deb` | `sudo apt install ./voicecontroller_0.1.0-1~ubuntu26.04_amd64.deb` |
+| Debian 12 (bookworm) | `voicecontroller_0.1.0-1.debian12_amd64.deb` | `sudo apt install ./voicecontroller_0.1.0-1.debian12_amd64.deb` |
+| Debian 13 (trixie) | `voicecontroller_0.1.0-1.debian13_amd64.deb` | `sudo apt install ./voicecontroller_0.1.0-1.debian13_amd64.deb` |
+| Ubuntu 24.04 LTS ve türevleri (Linux Mint 22, Pop!_OS 24.04, Zorin OS 18…) | `voicecontroller_0.1.0-1.ubuntu24.04_amd64.deb` | `sudo apt install ./voicecontroller_0.1.0-1.ubuntu24.04_amd64.deb` |
+| Ubuntu 26.04 LTS | `voicecontroller_0.1.0-1.ubuntu26.04_amd64.deb` | `sudo apt install ./voicecontroller_0.1.0-1.ubuntu26.04_amd64.deb` |
 | Fedora 43 | `voicecontroller-0.1.0-1.fc43.x86_64.rpm` | `sudo dnf install ./voicecontroller-0.1.0-1.fc43.x86_64.rpm` |
 | Fedora 44, Nobara | `voicecontroller-0.1.0-1.fc44.x86_64.rpm` | `sudo dnf install ./voicecontroller-0.1.0-1.fc44.x86_64.rpm` |
 | openSUSE Tumbleweed | `voicecontroller-0.1.0-1.suse.tw.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./voicecontroller-0.1.0-1.suse.tw.x86_64.rpm` |
